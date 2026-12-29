@@ -67,7 +67,7 @@ def main():
     os.makedirs(os.path.join(B.HERE, 'stl'), exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
     sc.unit_settings.system = 'METRIC'; sc.unit_settings.scale_length = .001; sc.unit_settings.length_unit = 'MILLIMETERS'
-    parts = {'water_insert': insert(), 'water_cup': cup()}   # fit_ring напечатан и подошёл 22.12.2026; ring_test() - если понадобится снова
+    parts = {'water_insert': insert(), 'water_cup': cup(), 'fit_ring': ring_test()}   # fit_ring - пробник посадки
     mat = bpy.data.materials.new('Серый пластик'); mat.diffuse_color = (.33, .35, .38, 1)
     for n, o in parts.items():
         o.name = o.data.name = n; clean(o); o.data.materials.clear(); o.data.materials.append(mat)
@@ -78,6 +78,7 @@ def main():
         bpy.ops.wm.stl_export(filepath=os.path.join(B.HERE, 'stl', n+'.stl'), export_selected_objects=True, global_scale=1, use_scene_unit=False)
         o.rotation_euler = (math.pi, 0, 0); o.location = (0, 0, 0)      # в сцене - как стоит в трапе, фланцем вверх
         bpy.ops.object.shade_auto_smooth(angle=math.radians(30))
+    parts['fit_ring'].location = (0, 90, 0)
     print('высота от фланца', TOTAL, 'стоячая вода', Z_WEIR, 'низ трубы', Z_TUBE)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(B.HERE, 'shower_trap_water.blend'))
 if __name__ == '__main__': main()
